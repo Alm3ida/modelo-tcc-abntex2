@@ -1,0 +1,20 @@
+% ---
+% Apêndice: material elaborado pelo próprio autor
+% ---
+\chapter{Código-fonte}
+\label{ap:codigo}
+
+	O Código~\ref{cod:estatisticas} implementa em Python o Algoritmo~\ref{alg:media}.
+
+\begin{lstlisting}[language=Python, caption={Cálculo da média e do desvio padrão.}, label={cod:estatisticas}]
+import math
+
+def estatisticas(x):
+    """Devolve a média e o desvio padrão amostral de x."""
+    n = len(x)
+    media = sum(x) / n
+    if n < 2:
+        return media, 0.0
+    variancia = sum((v - media) ** 2 for v in x) / (n - 1)
+    return media, math.sqrt(variancia)
+\end{lstlisting}

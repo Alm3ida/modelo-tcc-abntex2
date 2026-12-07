@@ -1,0 +1,57 @@
+% ==============================================================================
+% Capítulo 3: Metodologia
+% ==============================================================================
+\chapter[Metodologia]{METODOLOGIA}
+\label{cap:metodologia}
+
+	A metodologia descreve como o trabalho foi feito, com detalhe suficiente para que outra pessoa possa reproduzi-lo. A Figura~\ref{fig:etapas} resume as etapas do trabalho.
+
+	\begin{figure}[H]
+		\caption{Etapas do trabalho.}
+		\centering
+		\includegraphics[width=0.9\textwidth]{figures/exemplo-etapas.pdf}
+		\fonte{Elaborado pelo autor (\ano).}
+		\label{fig:etapas}
+	\end{figure}
+
+\section{Materiais}
+\label{sec:materiais}
+
+	Descreva dados, equipamentos, \textit{softwares} e demais recursos. A Tabela~\ref{tab:parametros} mostra um exemplo de tabela gerada em arquivo separado e incluída com \texttt{\textbackslash input}.
+
+	\begin{table}[H]
+		\caption{Parâmetros do experimento.}
+		\centering
+		\input{tabelas/exemplo-parametros}
+		\fonte{Elaborado pelo autor (\ano).}
+		\label{tab:parametros}
+	\end{table}
+
+\section{Procedimento}
+\label{sec:procedimento}
+
+	Procedimentos com passos repetitivos podem ser descritos como algoritmo. O Algoritmo~\ref{alg:media} calcula a média e o desvio padrão das Equações~\eqref{eq:media} e \eqref{eq:desvio}.
+
+	\begin{algorithm}[H]
+		\caption{Cálculo da média e do desvio padrão.}
+		\label{alg:media}
+		\begin{algorithmic}[1]
+			\Function{Estatisticas}{$x_1, \ldots, x_N$}
+				\State $s \gets 0$
+				\For{$i$}{$1$}{$N$}
+					\State $s \gets s + x_i$
+				\EndFor
+				\State $\mu \gets s / N$
+				\State $q \gets 0$
+				\ForEach{$x \in \{x_1, \ldots, x_N\}$}
+					\State $q \gets q + (x - \mu)^2$
+				\EndForEach
+				\If{$N > 1$}
+					\State $\sigma \gets \sqrt{q/(N-1)}$
+				\Else
+					\State $\sigma \gets 0$
+				\EndIf
+				\State \Return $(\mu, \sigma)$
+			\EndFunction
+		\end{algorithmic}
+	\end{algorithm}

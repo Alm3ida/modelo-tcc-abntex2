@@ -1,0 +1,45 @@
+% ---
+% Ficha catalográfica (verso da folha de rosto)
+% ---
+% Modelo provisório. A biblioteca da instituição fornece a ficha definitiva
+% depois da defesa. Quando recebê-la em PDF, salve-a em latex/ (por exemplo,
+% ficha.pdf) e troque todo o conteúdo abaixo por:
+%
+%   \begin{fichacatalografica}
+%       \includepdf{ficha.pdf}
+%   \end{fichacatalografica}
+%
+% (\includepdf exige \usepackage{pdfpages} no preambulo.tex.)
+% ---
+\begin{fichacatalografica}
+	\vspace*{\fill}
+	\hrule
+	\begin{center}
+	\begin{minipage}[c]{12.5cm}
+
+	\imprimirautor
+
+	\hspace{0.5cm} \imprimirtitulo~/ \imprimirautor.
+	\imprimirlocal, \imprimirdata.
+
+	\hspace{0.5cm} \pageref{LastPage} p. : il. ; 30 cm.\\
+
+	\hspace{0.5cm} \imprimirorientadorRotulo~\imprimirorientador\\
+
+	\hspace{0.5cm}
+	\parbox[t]{\dimexpr\textwidth-0.5cm\relax}{\imprimirtipotrabalho~(\cursoficha), \instituicaonome, \campusficha, \imprimirdata.}\\
+
+	\hspace{0.5cm}
+		1. Palavra-chave um.
+		2. Palavra-chave dois.
+		3. Palavra-chave três.
+		I. Sobrenome, Nome do Orientador, orient.
+		II. \instituicaonome.
+		III. Título.\\
+
+	\hspace{8.75cm} CDU 000\\
+
+	\end{minipage}
+	\end{center}
+	\hrule
+\end{fichacatalografica}

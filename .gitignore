@@ -1,0 +1,37 @@
+# --- Sistema / editores ---
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# --- LaTeX: arquivos gerados (refaça com bash scripts/build-pdf.sh) ---
+latex/*.aux
+latex/**/*.aux
+latex/*.bbl
+latex/*.blg
+latex/*.fdb_latexmk
+latex/*.fls
+latex/*.lof
+latex/*.lot
+latex/*.loa
+latex/*.lol
+latex/*.log
+latex/*.out
+latex/*.toc
+latex/*.idx
+latex/*.ilg
+latex/*.ind
+latex/*.bcf
+latex/*.run.xml
+latex/*.synctex.gz
+latex/*.synctex(busy)*
+latex/*.xdv
+latex/*.brf
+# PDF do documento (figuras em latex/figures/ continuam versionadas)
+latex/*.pdf
+
+# --- latexdiff (scripts/build-diff-pdf.sh) ---
+latex/_diff/
+latex/diff.tex

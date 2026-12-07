@@ -1,0 +1,125 @@
+% ==============================================================================
+% Documento principal do TCC (abnTeX2)
+%
+% Ordem de edição sugerida:
+%   1. metadados.tex             título, autor, orientador, instituição, banca
+%   2. pre-textuais/*.tex        dedicatória, agradecimentos, resumos, siglas
+%   3. capitulos/*.tex           o texto do trabalho
+%   4. bibliografia.bib          as referências
+%
+% Compilar: bash scripts/build-pdf.sh   (na raiz do repositório)
+% ==============================================================================
+
+% Opções do hyperref (carregado pela classe abntex2): âncoras estáveis no sumário
+\PassOptionsToPackage{%
+	pageanchor=true,
+	bookmarksnumbered=true,
+	unicode=true
+}{hyperref}
+
+\documentclass[
+	% -- opções da classe memoir --
+	12pt,                   % tamanho da fonte
+	openright,              % capítulos começam em página ímpar
+	oneside,                % impressão só no anverso (use twoside para frente e verso)
+	a4paper,                % tamanho do papel
+	sumario=abnt-6027-2012, % sumário conforme NBR 6027:2012
+	% -- opções da classe abntex2 --
+	chapter=TITLE,          % títulos de capítulos em letras maiúsculas
+	% -- opções do pacote babel --
+	english,                % idioma adicional (abstract)
+	brazil                  % o último idioma é o principal do documento
+]{abntex2}
+
+\input{preambulo}
+\input{metadados}
+\input{instituicoes/\perfilinstituicao/perfil}
+
+% Propriedades do PDF lidas dos metadados
+\makeatletter
+\hypersetup{
+	pdftitle={\@title},
+	pdfauthor={\@author},
+	pdfsubject={\imprimirpreambulo},
+	pdfcreator={LaTeX com abnTeX2},
+	pdfkeywords={\palavraschave}
+}
+\makeatother
+
+\begin{document}
+
+% Retira espaço extra entre as frases
+\frenchspacing
+
+% ------------------------------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ------------------------------------------------------------------------------
+\pretextual
+
+\imprimircapa
+\imprimirfolhaderosto*   % o * indica que haverá ficha catalográfica no verso
+
+\input{pre-textuais/ficha-catalografica}
+\folhadeaprovacao
+\input{pre-textuais/dedicatoria}
+\input{pre-textuais/agradecimentos}
+\input{pre-textuais/epigrafe}
+\input{pre-textuais/resumo}
+\input{pre-textuais/abstract}
+
+% Lista de ilustrações
+\cleardoublepage
+\phantomsection
+\listoffigures*
+\cleardoublepage
+
+% Lista de tabelas
+\phantomsection
+\listoftables*
+\cleardoublepage
+
+% Lista de algoritmos e de códigos: descomente se o trabalho tiver vários
+% \phantomsection
+% \listofalgorithms
+% \cleardoublepage
+% \phantomsection
+% \lstlistoflistings
+% \cleardoublepage
+
+\input{pre-textuais/siglas}
+\input{pre-textuais/simbolos}
+
+% Sumário
+\cleardoublepage
+\phantomsection
+\tableofcontents*
+\cleardoublepage
+
+% ------------------------------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ------------------------------------------------------------------------------
+\textual
+
+\input{capitulos/01-introducao}
+\input{capitulos/02-fundamentacao}
+\input{capitulos/03-metodologia}
+\input{capitulos/04-resultados}
+\input{capitulos/05-conclusao}
+
+% ------------------------------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ------------------------------------------------------------------------------
+\postextual
+
+\bibliography{bibliografia}
+\label{referencias}
+
+\begin{apendices}
+	\input{apendices/apendice-a}
+\end{apendices}
+
+\begin{anexos}
+	\input{anexos/anexo-a}
+\end{anexos}
+
+\end{document}

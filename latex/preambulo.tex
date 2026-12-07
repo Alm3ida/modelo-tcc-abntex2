@@ -1,0 +1,139 @@
+% ==============================================================================
+% Preâmbulo comum (ABNT, independente da instituição)
+% O que muda de uma instituição para outra fica em instituicoes/<sigla>/perfil.tex.
+% ==============================================================================
+
+% ---
+% Pacotes fundamentais
+% ---
+\usepackage[T1]{fontenc}        % Seleção de códigos de fonte
+\usepackage[utf8]{inputenc}     % Codificação do documento (acentos)
+\usepackage{lastpage}           % Número total de páginas (ficha catalográfica)
+\usepackage{indentfirst}        % Indenta o primeiro parágrafo de cada seção
+\usepackage{color}
+\usepackage{graphicx}
+\usepackage{microtype}          % Melhor justificação
+\usepackage{url}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{pdflscape}          % Páginas em paisagem
+\usepackage{epstopdf}
+\usepackage{setspace}
+\usepackage{float}              % Posição [H] para figuras e tabelas
+\usepackage{morefloats}
+\extrafloats{100}
+\usepackage[font=footnotesize]{caption}  % Legendas em fonte menor
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{txfonts}            % Times no texto e na matemática (após amsmath)
+\usepackage{bm}                 % Símbolos matemáticos em negrito
+\usepackage{multirow}
+\usepackage{xcolor,colortbl}
+\usepackage[alf]{abntex2cite}   % Citações no padrão ABNT (autor-data)
+\usepackage{bookmark}           % Marcadores do PDF numerados e estáveis
+
+% ---
+% Listagens de código ("Código", com acentos do português)
+% ---
+\usepackage{listings}
+\lstset{
+	basicstyle=\ttfamily\footnotesize,
+	breaklines=true,
+	breakatwhitespace=false,
+	columns=fullflexible,
+	keepspaces=true,
+	frame=single,
+	framesep=4pt,
+	numbers=left,
+	numbersep=6pt,
+	stepnumber=1,
+	tabsize=4,
+	showstringspaces=false,
+	keywordstyle=\bfseries,
+	commentstyle=\itshape,
+	literate=
+		{á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+		{Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+		{â}{{\^a}}1 {ê}{{\^e}}1 {ô}{{\^o}}1 {Â}{{\^A}}1 {Ê}{{\^E}}1 {Ô}{{\^O}}1
+		{ã}{{\~a}}1 {õ}{{\~o}}1 {Ã}{{\~A}}1 {Õ}{{\~O}}1
+		{ç}{{\c{c}}}1 {Ç}{{\c{C}}}1 {à}{{\`a}}1 {À}{{\`A}}1 {ü}{{\"u}}1,
+}
+\renewcommand{\lstlistingname}{Código}
+\renewcommand{\lstlistlistingname}{Lista de códigos}
+
+% ---
+% Algoritmos em português
+% ---
+\usepackage{algpseudocode,algorithm}
+
+\algrenewcommand\algorithmicend{\textbf{fim}}
+\algrenewcommand\algorithmicdo{\textbf{faça}}
+\algrenewcommand\algorithmicwhile{\textbf{enquanto}}
+\algrenewcommand\algorithmicfor{\textbf{para}}
+\algrenewcommand\algorithmicif{\textbf{se}}
+\algrenewcommand\algorithmicthen{\textbf{então}}
+\algrenewcommand\algorithmicelse{\textbf{senão}}
+\algrenewcommand\algorithmicreturn{\textbf{devolve}}
+\algrenewcommand\algorithmicfunction{\textbf{função}}
+
+\makeatletter
+\renewcommand{\ALG@name}{Algoritmo}
+\renewcommand{\listalgorithmname}{Lista de algoritmos}
+\makeatother
+
+% Finais de cada estrutura: "fim enquanto", "fim para", "fim se", "fim função"
+\algrenewtext{EndWhile}{\algorithmicend\ \algorithmicwhile}
+\algrenewtext{EndFor}{\algorithmicend\ \algorithmicfor}
+\algrenewtext{EndIf}{\algorithmicend\ \algorithmicif}
+\algrenewtext{EndFunction}{\algorithmicend\ \algorithmicfunction}
+
+% \For{i}{1}{n} produz "para i <- 1 até n faça"
+\algnewcommand\algorithmicto{\textbf{até}}
+\algrenewtext{For}[3]%
+{\algorithmicfor\ #1 $\gets$ #2 \algorithmicto\ #3 \algorithmicdo}
+% \ForEach{x \in X} produz "para x \in X faça"
+\algdef{SE}[FOREACH]{ForEach}{EndForEach}[1]{\algorithmicfor\ #1\ \algorithmicdo}{\algorithmicend\ \algorithmicfor}
+
+% Respiro vertical no início dos algoritmos
+\makeatletter
+\renewcommand{\ALG@beginalgorithmic}{\small\vspace{0.15\baselineskip}}
+\makeatother
+
+% ---
+% Comandos auxiliares
+% ---
+\newcommand{\mat}[1]{\mbox{\boldmath{$#1$}}}                            % Negrito em matemática
+\newcommand{\pendente}[1]{\textcolor{red}{#1}}                          % Texto provisório (remover antes da entrega)
+\newcommand{\etapabox}[1]{\fbox{\parbox{0.88\textwidth}{\centering #1}}} % Caixa de fluxograma simples
+
+\definecolor{Cinza}{gray}{0.93}  % Fundo de linhas de tabela: \rowcolor{Cinza}
+
+% Logotipo na capa (o perfil da instituição decide se usa)
+\newif\ifcapacomlogo
+\capacomlogofalse
+
+% ---
+% Aparência do PDF: links pretos (impressão) e marcadores numerados
+% ---
+\definecolor{blue}{RGB}{0,0,0}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	citecolor=blue,
+	filecolor=magenta,
+	urlcolor=blue,
+	bookmarksdepth=4
+}
+
+% ---
+% Espaçamentos
+% ---
+\setlength{\parindent}{1.3cm}   % Recuo do parágrafo
+\setlength{\parskip}{0.2cm}     % Espaço entre parágrafos
+
+% Espaço após o título do capítulo (padrão do memoir: 40pt; a NBR 14724 não fixa valor)
+\AtBeginDocument{%
+	\setlength{\afterchapskip}{1\baselineskip}%
+	\setlength{\midchapskip}{0.5\baselineskip}%
+}

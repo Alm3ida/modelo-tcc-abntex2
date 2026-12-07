@@ -1,0 +1,198 @@
+%% ============================================================================
+%% Perfil institucional: IFMA (Instituto Federal de Educação, Ciência e
+%% Tecnologia do Maranhão).
+%%
+%% Licenças:
+%%   - Este arquivo deriva de uma classe distribuída sob a LaTeX Project Public
+%%     License (LPPL) e continua sob a LPPL 1.3c (não sob a licença MIT do
+%%     restante do repositório). Texto oficial: https://www.latex-project.org/lppl/lppl-1-3c/
+%%   - O logotipo do IFMA (logo-ifma.png) é marca da instituição, fica fora de
+%%     qualquer licença deste repositório e é usado só para identificar o perfil.
+%%   - O texto que cada estudante escreve com este modelo pertence a quem o
+%%     escreve e não fica sob licença nenhuma deste repositório.
+%% ============================================================================
+%%
+%% ---- Cabeçalho original da classe ifma-abntex2.cls ----
+%%
+%% Customizações do abnTeX2 (http://abnTeX2.googlecode.com) para a Universidade Estadual do Maranhão
+%%
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%%   http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 2005/12/01 or later.
+%%
+%% This work has the LPPL maintenance status 'maintained'.
+%% 
+%% The Current Maintainer of this work is Selmo Eduardo Rodrigues Junior, selmo.junior@ifma.edu.br
+%% 
+%%
+%% Further information about abnTeX2 are available on http://abntex2.googlecode.com/
+
+%% ---- Fim do cabeçalho original ----
+%%
+%% Versão modificada por Marcus Vinícius de Souza Almeida (2026): convertida em
+%% perfil de instituição carregado com \input após \documentclass{abntex2},
+%% alinhamento da linha do orientador na folha de rosto, organização em modelo
+%% reutilizável. Não é a versão original mantida por Selmo Eduardo Rodrigues
+%% Junior.
+%%
+%% Detalhes das modificações:
+%%   - deixou de ser uma classe (.cls); cada instituição é uma pasta em
+%%     latex/instituicoes/;
+%%   - a folha de rosto ganhou a linha "Orientador:" alinhada à esquerda;
+%%   - a folha de aprovação lê a data da defesa e a banca de metadados.tex;
+%%   - a capa pode exibir o logotipo da instituição (\capacomlogotrue).
+%%
+
+\makeatletter
+
+% ---
+% Dados fixos da instituição (usados na folha de aprovação e na ficha)
+% ---
+\providecommand{\instituicaosigla}{IFMA}
+\providecommand{\instituicaonome}{Instituto Federal de Educação, Ciência e Tecnologia do Maranhão}
+\providecommand{\instituicaologo}{instituicoes/ifma/logo-ifma.png}
+
+% Logotipo na capa: desligado por padrão (a capa do IFMA traz só o texto).
+% Para ligar, escreva \capacomlogotrue em metadados.tex.
+% (\ifcapacomlogo é declarado em preambulo.tex.)
+
+% ---
+% Capa
+% ---
+\renewcommand{\imprimircapa}{%
+	\begin{capa}%
+		\center
+		\ifcapacomlogo
+			\includegraphics[width=2.5cm]{\instituicaologo}\par
+			\vspace*{0.5cm}
+		\fi
+		{\ABNTEXchapterfont \imprimirinstituicao}
+
+		\vspace*{3cm}
+
+		{\ABNTEXchapterfont \imprimirautor}
+
+		\vspace*{4cm}
+
+		\textbf{\ABNTEXchapterfont \imprimirtitulo}
+		\vfill
+
+		\imprimirlocal
+
+		\imprimirdata
+	\end{capa}
+}
+
+% ---
+% Folha de rosto
+% ---
+\renewcommand{\folhaderostocontent}{%
+	\center
+	{\ABNTEXchapterfont \imprimirautor}
+
+	\vfill
+	\textbf{\ABNTEXchapterfont \imprimirtitulo}
+
+	\vspace*{2.2cm}
+
+	\abntex@ifnotempty{\imprimirpreambulo}{%
+		\hspace{.45\textwidth}
+		\begin{minipage}{.5\textwidth}
+			\SingleSpacing
+			\imprimirpreambulo
+			\\
+			\\
+			{\raggedright \imprimirorientadorRotulo~\imprimirorientador\par}
+			\abntex@ifnotempty{\imprimircoorientador}{%
+				{\raggedright \imprimircoorientadorRotulo~\imprimircoorientador\par}%
+			}%
+		\end{minipage}%
+		\vspace*{\fill}
+	}%
+
+	\vspace*{\fill}
+
+	\imprimirlocal
+
+	\imprimirdata
+}
+
+% ---
+% Folha de aprovação (data e banca vêm de metadados.tex)
+% ---
+\renewcommand{\folhadeaprovacao}{%
+	\newpage
+	\begin{center}
+		{\ABNTEXchapterfont \imprimirautor}
+
+		\vspace*{3.8cm}
+
+		\begin{center}
+			\textbf{\ABNTEXchapterfont \imprimirtitulo}
+		\end{center}
+
+		\vspace*{2cm}
+
+		\hspace{.45\textwidth}
+		\begin{minipage}{.5\textwidth}
+			\imprimirpreambulo
+		\end{minipage}%
+		\vspace*{\fill}
+	\end{center}
+
+	Trabalho aprovado em \imprimirlocal, \datadefesa.
+
+	\assinatura{\textbf{\imprimirorientador} \\ Orientador(a) \\ \instituicaosigla}
+	\assinatura{\textbf{\membrobancaum} \\ Membro da banca \\ \instituicaomembrobancaum}
+	\assinatura{\textbf{\membrobancadois} \\ Membro da banca \\ \instituicaomembrobancadois}
+	\vspace*{\fill}
+	\newpage
+}
+
+% ---
+% Fonte Times (o preâmbulo comum também carrega txfonts)
+% ---
+\renewcommand{\rmdefault}{ptm}
+
+% ---
+% Títulos: capítulos e seções em negrito, subseções normais,
+% subsubseções em itálico, todos no tamanho do texto
+% ---
+\renewcommand{\ABNTEXchapterfont}{\rmfamily}
+\renewcommand{\ABNTEXpartfont}{\ABNTEXchapterfont}
+
+\renewcommand{\ABNTEXpartfontsize}{\rmfamily\bfseries\normalsize}
+\renewcommand{\ABNTEXchapterfontsize}{\rmfamily\bfseries\normalsize}
+\renewcommand{\ABNTEXsectionfontsize}{\rmfamily\bfseries\normalsize}
+\renewcommand{\ABNTEXsubsectionfontsize}{\rmfamily\normalsize}
+\renewcommand{\ABNTEXsubsubsectionfontsize}{\rmfamily\itshape\normalsize}
+
+% ---
+% Nomes
+% ---
+\renewcommand{\bibname}{REFER\^ENCIAS}
+
+% Página de abertura de apêndices e anexos
+\renewcommand{\partpage}{%
+	\cleardoublepage
+	\appendixpage*
+}
+
+% ---
+% Sumário: mesmo padrão tipográfico dos títulos
+% ---
+\renewcommand{\cftsubsubsectionfont}{\rmfamily\itshape\normalsize}
+\renewcommand{\cftsubsubsectionpagefont}{\rmfamily\cftsubsubsectionfont}
+
+\renewcommand{\cftchapterfont}{\rmfamily\bfseries\normalsize}
+\renewcommand{\cftchapterpagefont}{\rmfamily\cftchapterfont}
+\renewcommand{\cftpartfont}{\rmfamily\cftchapterfont}
+\renewcommand{\cftpartpagefont}{\rmfamily\cftchapterfont}
+
+\renewcommand{\cfttablename}{\tablename\space\rmfamily\footnotesize}
+
+\makeatother
